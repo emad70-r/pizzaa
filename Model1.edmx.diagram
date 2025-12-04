@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="3.0" xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx">
+ <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <edmx:Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
+    <!-- Diagram content (shape and connector positions) -->
+    <edmx:Diagrams>
+      <Diagram DiagramId="5b6c49ef51f44a1ebda839e424dd1db9" Name="Diagram1">
+        <EntityTypeShape EntityType="pizzaModel.CrustType" Width="1.5" PointX="0.75" PointY="1.625" IsExpanded="true" />
+        <EntityTypeShape EntityType="pizzaModel.OrderTopping" Width="1.5" PointX="5.25" PointY="1.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="pizzaModel.Ordre" Width="1.5" PointX="3" PointY="1" IsExpanded="true" />
+        <EntityTypeShape EntityType="pizzaModel.Size" Width="1.5" PointX="0.75" PointY="5.125" IsExpanded="true" />
+        <EntityTypeShape EntityType="pizzaModel.Topping" Width="1.5" PointX="3" PointY="5.625" IsExpanded="true" />
+        <EntityTypeShape EntityType="pizzaModel.WhereToEat" Width="1.5" PointX="0.75" PointY="7.625" IsExpanded="true" />
+        <AssociationConnector Association="pizzaModel.fk_crust" ManuallyRouted="false" />
+        <AssociationConnector Association="pizzaModel.fk_order" ManuallyRouted="false" />
+        <AssociationConnector Association="pizzaModel.fk_topping" ManuallyRouted="false" />
+        <AssociationConnector Association="pizzaModel.fk_place" ManuallyRouted="false" />
+        <AssociationConnector Association="pizzaModel.fk_size" ManuallyRouted="false" />
+      </Diagram>
+    </edmx:Diagrams>
+  </edmx:Designer>
+</edmx:Edmx>

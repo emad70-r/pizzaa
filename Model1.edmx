@@ -1,0 +1,395 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="3.0" xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx">
+  <!-- EF Runtime content -->
+  <edmx:Runtime>
+    <!-- SSDL content -->
+    <edmx:StorageModels>
+    <Schema Namespace="pizzaModel.Store" Provider="System.Data.SqlClient" ProviderManifestToken="2012" Alias="Self" xmlns:store="http://schemas.microsoft.com/ado/2007/12/edm/EntityStoreSchemaGenerator" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm/ssdl">
+        <EntityType Name="CrustTypes">
+          <Key>
+            <PropertyRef Name="CrustID" />
+          </Key>
+          <Property Name="CrustID" Type="int" Nullable="false" />
+          <Property Name="CrustName" Type="varchar" MaxLength="30" />
+          <Property Name="ExtraPrice" Type="decimal" Precision="12" Scale="2" />
+        </EntityType>
+        <EntityType Name="OrderToppings">
+          <Key>
+            <PropertyRef Name="OrderToppingID" />
+          </Key>
+          <Property Name="OrderToppingID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="OrderID" Type="int" Nullable="false" />
+          <Property Name="ToppingID" Type="int" Nullable="false" />
+          <Property Name="Quantity" Type="int" Nullable="false" />
+          <Property Name="Price" Type="numeric" Precision="10" Scale="2" Nullable="false" />
+        </EntityType>
+        <EntityType Name="Ordres">
+          <Key>
+            <PropertyRef Name="OrdreID" />
+          </Key>
+          <Property Name="OrdreID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="SizeID" Type="int" />
+          <Property Name="CrustID" Type="int" />
+          <Property Name="PlaceID" Type="int" />
+          <Property Name="CustomerName" Type="varchar" MaxLength="30" />
+          <Property Name="OrderDate" Type="date" />
+          <Property Name="TotalPrice" Type="numeric" Precision="12" Scale="2" />
+        </EntityType>
+        <EntityType Name="Sizes">
+          <Key>
+            <PropertyRef Name="SizeID" />
+          </Key>
+          <Property Name="SizeID" Type="int" Nullable="false" />
+          <Property Name="SizeName" Type="varchar" MaxLength="30" />
+          <Property Name="BasePrice" Type="decimal" Precision="12" Scale="2" />
+        </EntityType>
+        <EntityType Name="Toppings">
+          <Key>
+            <PropertyRef Name="ToppingID" />
+          </Key>
+          <Property Name="ToppingID" Type="int" Nullable="false" />
+          <Property Name="ToppingName" Type="varchar" MaxLength="30" />
+          <Property Name="ToppingPrice" Type="decimal" Precision="12" Scale="2" />
+        </EntityType>
+        <EntityType Name="WhereToEat">
+          <Key>
+            <PropertyRef Name="PlaceID" />
+          </Key>
+          <Property Name="PlaceID" Type="int" Nullable="false" />
+          <Property Name="PlaceName" Type="varchar" MaxLength="30" />
+          <Property Name="ExtraPrice" Type="decimal" Precision="12" Scale="2" />
+        </EntityType>
+        <Association Name="FK__OrderTopp__Order__5629CD9C">
+          <End Role="Ordres" Type="Self.Ordres" Multiplicity="1" />
+          <End Role="OrderToppings" Type="Self.OrderToppings" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Ordres">
+              <PropertyRef Name="OrdreID" />
+            </Principal>
+            <Dependent Role="OrderToppings">
+              <PropertyRef Name="OrderID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__OrderTopp__Toppi__571DF1D5">
+          <End Role="Toppings" Type="Self.Toppings" Multiplicity="1" />
+          <End Role="OrderToppings" Type="Self.OrderToppings" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Toppings">
+              <PropertyRef Name="ToppingID" />
+            </Principal>
+            <Dependent Role="OrderToppings">
+              <PropertyRef Name="ToppingID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__Ordres__CrustID__52593CB8">
+          <End Role="CrustTypes" Type="Self.CrustTypes" Multiplicity="0..1" />
+          <End Role="Ordres" Type="Self.Ordres" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="CrustTypes">
+              <PropertyRef Name="CrustID" />
+            </Principal>
+            <Dependent Role="Ordres">
+              <PropertyRef Name="CrustID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__Ordres__PlaceID__534D60F1">
+          <End Role="WhereToEat" Type="Self.WhereToEat" Multiplicity="0..1" />
+          <End Role="Ordres" Type="Self.Ordres" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="WhereToEat">
+              <PropertyRef Name="PlaceID" />
+            </Principal>
+            <Dependent Role="Ordres">
+              <PropertyRef Name="PlaceID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__Ordres__SizeID__5165187F">
+          <End Role="Sizes" Type="Self.Sizes" Multiplicity="0..1" />
+          <End Role="Ordres" Type="Self.Ordres" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Sizes">
+              <PropertyRef Name="SizeID" />
+            </Principal>
+            <Dependent Role="Ordres">
+              <PropertyRef Name="SizeID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <EntityContainer Name="pizzaModelStoreContainer">
+          <EntitySet Name="CrustTypes" EntityType="Self.CrustTypes" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="OrderToppings" EntityType="Self.OrderToppings" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Ordres" EntityType="Self.Ordres" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Sizes" EntityType="Self.Sizes" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Toppings" EntityType="Self.Toppings" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="WhereToEat" EntityType="Self.WhereToEat" Schema="dbo" store:Type="Tables" />
+          <AssociationSet Name="FK__OrderTopp__Order__5629CD9C" Association="Self.FK__OrderTopp__Order__5629CD9C">
+            <End Role="Ordres" EntitySet="Ordres" />
+            <End Role="OrderToppings" EntitySet="OrderToppings" />
+          </AssociationSet>
+          <AssociationSet Name="FK__OrderTopp__Toppi__571DF1D5" Association="Self.FK__OrderTopp__Toppi__571DF1D5">
+            <End Role="Toppings" EntitySet="Toppings" />
+            <End Role="OrderToppings" EntitySet="OrderToppings" />
+          </AssociationSet>
+          <AssociationSet Name="FK__Ordres__CrustID__52593CB8" Association="Self.FK__Ordres__CrustID__52593CB8">
+            <End Role="CrustTypes" EntitySet="CrustTypes" />
+            <End Role="Ordres" EntitySet="Ordres" />
+          </AssociationSet>
+          <AssociationSet Name="FK__Ordres__PlaceID__534D60F1" Association="Self.FK__Ordres__PlaceID__534D60F1">
+            <End Role="WhereToEat" EntitySet="WhereToEat" />
+            <End Role="Ordres" EntitySet="Ordres" />
+          </AssociationSet>
+          <AssociationSet Name="FK__Ordres__SizeID__5165187F" Association="Self.FK__Ordres__SizeID__5165187F">
+            <End Role="Sizes" EntitySet="Sizes" />
+            <End Role="Ordres" EntitySet="Ordres" />
+          </AssociationSet>
+        </EntityContainer>
+      </Schema></edmx:StorageModels>
+    <!-- CSDL content -->
+    <edmx:ConceptualModels>
+      <Schema Namespace="pizzaModel" Alias="Self" annotation:UseStrongSpatialTypes="false" xmlns:annotation="http://schemas.microsoft.com/ado/2009/02/edm/annotation" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm">
+        <EntityType Name="CrustType">
+          <Key>
+            <PropertyRef Name="CrustID" />
+          </Key>
+          <Property Name="CrustID" Type="Int32" Nullable="false" />
+          <Property Name="CrustName" Type="String" MaxLength="30" FixedLength="false" Unicode="false" />
+          <Property Name="ExtraPrice" Type="Decimal" Precision="12" Scale="2" />
+          <NavigationProperty Name="Ordres" Relationship="Self.fk_crust" FromRole="CrustTypes" ToRole="Ordres" />
+        </EntityType>
+        <EntityType Name="OrderTopping">
+          <Key>
+            <PropertyRef Name="OrderToppingID" />
+          </Key>
+          <Property Name="OrderToppingID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="OrderID" Type="Int32" Nullable="false" />
+          <Property Name="ToppingID" Type="Int32" Nullable="false" />
+          <Property Name="Quantity" Type="Int32" Nullable="false" />
+          <Property Name="Price" Type="Decimal" Precision="10" Scale="2" Nullable="false" />
+          <NavigationProperty Name="Ordre" Relationship="Self.fk_order" FromRole="OrderToppings" ToRole="Ordres" />
+          <NavigationProperty Name="Topping" Relationship="Self.fk_topping" FromRole="OrderToppings" ToRole="Toppings" />
+        </EntityType>
+        <EntityType Name="Ordre">
+          <Key>
+            <PropertyRef Name="OrdreID" />
+          </Key>
+          <Property Name="OrdreID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="SizeID" Type="Int32" />
+          <Property Name="CrustID" Type="Int32" />
+          <Property Name="PlaceID" Type="Int32" />
+          <Property Name="CustomerName" Type="String" MaxLength="30" FixedLength="false" Unicode="false" />
+          <Property Name="OrderDate" Type="DateTime" Precision="0" />
+          <Property Name="TotalPrice" Type="Decimal" Precision="12" Scale="2" />
+          <NavigationProperty Name="CrustType" Relationship="Self.fk_crust" FromRole="Ordres" ToRole="CrustTypes" />
+          <NavigationProperty Name="OrderToppings" Relationship="Self.fk_order" FromRole="Ordres" ToRole="OrderToppings" />
+          <NavigationProperty Name="WhereToEat" Relationship="Self.fk_place" FromRole="Ordres" ToRole="WhereToEat" />
+          <NavigationProperty Name="Size" Relationship="Self.fk_size" FromRole="Ordres" ToRole="Sizes" />
+        </EntityType>
+        <EntityType Name="Size">
+          <Key>
+            <PropertyRef Name="SizeID" />
+          </Key>
+          <Property Name="SizeID" Type="Int32" Nullable="false" />
+          <Property Name="SizeName" Type="String" MaxLength="30" FixedLength="false" Unicode="false" />
+          <Property Name="BasePrice" Type="Decimal" Precision="12" Scale="2" />
+          <NavigationProperty Name="Ordres" Relationship="Self.fk_size" FromRole="Sizes" ToRole="Ordres" />
+        </EntityType>
+        <EntityType Name="Topping">
+          <Key>
+            <PropertyRef Name="ToppingID" />
+          </Key>
+          <Property Name="ToppingID" Type="Int32" Nullable="false" />
+          <Property Name="ToppingName" Type="String" MaxLength="30" FixedLength="false" Unicode="false" />
+          <Property Name="ToppingPrice" Type="Decimal" Precision="12" Scale="2" />
+          <NavigationProperty Name="OrderToppings" Relationship="Self.fk_topping" FromRole="Toppings" ToRole="OrderToppings" />
+        </EntityType>
+        <EntityType Name="WhereToEat">
+          <Key>
+            <PropertyRef Name="PlaceID" />
+          </Key>
+          <Property Name="PlaceID" Type="Int32" Nullable="false" />
+          <Property Name="PlaceName" Type="String" MaxLength="30" FixedLength="false" Unicode="false" />
+          <Property Name="ExtraPrice" Type="Decimal" Precision="12" Scale="2" />
+          <NavigationProperty Name="Ordres" Relationship="Self.fk_place" FromRole="WhereToEat" ToRole="Ordres" />
+        </EntityType>
+        <Association Name="fk_crust">
+          <End Role="CrustTypes" Type="Self.CrustType" Multiplicity="0..1" />
+          <End Role="Ordres" Type="Self.Ordre" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="CrustTypes">
+              <PropertyRef Name="CrustID" />
+            </Principal>
+            <Dependent Role="Ordres">
+              <PropertyRef Name="CrustID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="fk_order">
+          <End Role="Ordres" Type="Self.Ordre" Multiplicity="1" />
+          <End Role="OrderToppings" Type="Self.OrderTopping" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Ordres">
+              <PropertyRef Name="OrdreID" />
+            </Principal>
+            <Dependent Role="OrderToppings">
+              <PropertyRef Name="OrderID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="fk_topping">
+          <End Role="Toppings" Type="Self.Topping" Multiplicity="1" />
+          <End Role="OrderToppings" Type="Self.OrderTopping" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Toppings">
+              <PropertyRef Name="ToppingID" />
+            </Principal>
+            <Dependent Role="OrderToppings">
+              <PropertyRef Name="ToppingID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="fk_place">
+          <End Role="WhereToEat" Type="Self.WhereToEat" Multiplicity="0..1" />
+          <End Role="Ordres" Type="Self.Ordre" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="WhereToEat">
+              <PropertyRef Name="PlaceID" />
+            </Principal>
+            <Dependent Role="Ordres">
+              <PropertyRef Name="PlaceID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="fk_size">
+          <End Role="Sizes" Type="Self.Size" Multiplicity="0..1" />
+          <End Role="Ordres" Type="Self.Ordre" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Sizes">
+              <PropertyRef Name="SizeID" />
+            </Principal>
+            <Dependent Role="Ordres">
+              <PropertyRef Name="SizeID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <EntityContainer Name="pizzaEntities" annotation:LazyLoadingEnabled="true">
+          <EntitySet Name="CrustTypes" EntityType="Self.CrustType" />
+          <EntitySet Name="OrderToppings" EntityType="Self.OrderTopping" />
+          <EntitySet Name="Ordres" EntityType="Self.Ordre" />
+          <EntitySet Name="Sizes" EntityType="Self.Size" />
+          <EntitySet Name="Toppings" EntityType="Self.Topping" />
+          <EntitySet Name="WhereToEats" EntityType="Self.WhereToEat" />
+          <AssociationSet Name="fk_crust" Association="Self.fk_crust">
+            <End Role="CrustTypes" EntitySet="CrustTypes" />
+            <End Role="Ordres" EntitySet="Ordres" />
+          </AssociationSet>
+          <AssociationSet Name="fk_order" Association="Self.fk_order">
+            <End Role="Ordres" EntitySet="Ordres" />
+            <End Role="OrderToppings" EntitySet="OrderToppings" />
+          </AssociationSet>
+          <AssociationSet Name="fk_topping" Association="Self.fk_topping">
+            <End Role="Toppings" EntitySet="Toppings" />
+            <End Role="OrderToppings" EntitySet="OrderToppings" />
+          </AssociationSet>
+          <AssociationSet Name="fk_place" Association="Self.fk_place">
+            <End Role="WhereToEat" EntitySet="WhereToEats" />
+            <End Role="Ordres" EntitySet="Ordres" />
+          </AssociationSet>
+          <AssociationSet Name="fk_size" Association="Self.fk_size">
+            <End Role="Sizes" EntitySet="Sizes" />
+            <End Role="Ordres" EntitySet="Ordres" />
+          </AssociationSet>
+        </EntityContainer>
+      </Schema>
+    </edmx:ConceptualModels>
+    <!-- C-S mapping content -->
+    <edmx:Mappings>
+      <Mapping Space="C-S" xmlns="http://schemas.microsoft.com/ado/2009/11/mapping/cs">
+        <EntityContainerMapping StorageEntityContainer="pizzaModelStoreContainer" CdmEntityContainer="pizzaEntities">
+          <EntitySetMapping Name="CrustTypes">
+            <EntityTypeMapping TypeName="pizzaModel.CrustType">
+              <MappingFragment StoreEntitySet="CrustTypes">
+                <ScalarProperty Name="CrustID" ColumnName="CrustID" />
+                <ScalarProperty Name="CrustName" ColumnName="CrustName" />
+                <ScalarProperty Name="ExtraPrice" ColumnName="ExtraPrice" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="OrderToppings">
+            <EntityTypeMapping TypeName="pizzaModel.OrderTopping">
+              <MappingFragment StoreEntitySet="OrderToppings">
+                <ScalarProperty Name="OrderToppingID" ColumnName="OrderToppingID" />
+                <ScalarProperty Name="OrderID" ColumnName="OrderID" />
+                <ScalarProperty Name="ToppingID" ColumnName="ToppingID" />
+                <ScalarProperty Name="Quantity" ColumnName="Quantity" />
+                <ScalarProperty Name="Price" ColumnName="Price" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Ordres">
+            <EntityTypeMapping TypeName="pizzaModel.Ordre">
+              <MappingFragment StoreEntitySet="Ordres">
+                <ScalarProperty Name="OrdreID" ColumnName="OrdreID" />
+                <ScalarProperty Name="SizeID" ColumnName="SizeID" />
+                <ScalarProperty Name="CrustID" ColumnName="CrustID" />
+                <ScalarProperty Name="PlaceID" ColumnName="PlaceID" />
+                <ScalarProperty Name="CustomerName" ColumnName="CustomerName" />
+                <ScalarProperty Name="OrderDate" ColumnName="OrderDate" />
+                <ScalarProperty Name="TotalPrice" ColumnName="TotalPrice" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Sizes">
+            <EntityTypeMapping TypeName="pizzaModel.Size">
+              <MappingFragment StoreEntitySet="Sizes">
+                <ScalarProperty Name="SizeID" ColumnName="SizeID" />
+                <ScalarProperty Name="SizeName" ColumnName="SizeName" />
+                <ScalarProperty Name="BasePrice" ColumnName="BasePrice" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Toppings">
+            <EntityTypeMapping TypeName="pizzaModel.Topping">
+              <MappingFragment StoreEntitySet="Toppings">
+                <ScalarProperty Name="ToppingID" ColumnName="ToppingID" />
+                <ScalarProperty Name="ToppingName" ColumnName="ToppingName" />
+                <ScalarProperty Name="ToppingPrice" ColumnName="ToppingPrice" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="WhereToEats">
+            <EntityTypeMapping TypeName="pizzaModel.WhereToEat">
+              <MappingFragment StoreEntitySet="WhereToEat">
+                <ScalarProperty Name="PlaceID" ColumnName="PlaceID" />
+                <ScalarProperty Name="PlaceName" ColumnName="PlaceName" />
+                <ScalarProperty Name="ExtraPrice" ColumnName="ExtraPrice" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+        </EntityContainerMapping>
+      </Mapping>
+    </edmx:Mappings>
+  </edmx:Runtime>
+  <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
+    <Connection>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="MetadataArtifactProcessing" Value="EmbedInOutputAssembly" />
+      </DesignerInfoPropertySet>
+    </Connection>
+    <Options>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="ValidateOnBuild" Value="true" />
+        <DesignerProperty Name="EnablePluralization" Value="true" />
+        <DesignerProperty Name="IncludeForeignKeysInModel" Value="true" />
+        <DesignerProperty Name="UseLegacyProvider" Value="false" />
+        <DesignerProperty Name="CodeGenerationStrategy" Value="None" />
+      </DesignerInfoPropertySet>
+    </Options>
+    <!-- Diagram content (shape and connector positions) -->
+    <Diagrams></Diagrams>
+  </Designer>
+</edmx:Edmx>
